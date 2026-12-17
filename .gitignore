@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+ENV/
+
+# Test & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# LibreOffice lock files & course handout
+.~lock.*
+*.docx
+
+# Large experiment artifacts (keep folder via .gitkeep)
+results/*.json
+results/*.csv
+results/*.png
+results/*.pdf
+!results/.gitkeep

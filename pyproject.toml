@@ -1,0 +1,11 @@
+[project]
+name = "evolutionary-mcts-connect4"
+version = "0.1.0"
+description = "Evolutionary Enhancement of Monte Carlo Tree Search on Connect Four (AIMA Project 05)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

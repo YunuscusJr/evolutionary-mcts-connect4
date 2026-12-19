@@ -86,13 +86,13 @@ evolutionary-mcts-connect4/
 
 ### Aşama 1 — Connect Four Motoru ve Özellik Çıkarıcı (Üye 1)
 
-- [ ] **1.1. Hızlı Bitboard Connect Four Motoru (`env/connect_four.py`):**
+- [x] **1.1. Hızlı Bitboard Connect Four Motoru (`env/connect_four.py`):**
   - 6×7 tahta için 2 adet 64-bit tam sayı (`player_mask`, `total_mask`) kullanan bitboard implementasyonu yazılır (Python'da 2D listeye göre ~5–15× daha hızlıdır).
   - Yatay, dikey ve iki çapraz 4'lü kazanma kontrolü sabit zamanlı $O(1)$ bit kaydırma işlemleriyle yapılır.
   - Tahtayı terminalde okunabilir basan yardımcı metot (`render()`) eklenir.
-- [ ] **1.2. Birim Testler (`tests/test_connect_four.py`):**
+- [x] **1.2. Birim Testler (`tests/test_connect_four.py`):**
   - Yatay, dikey, pozitif/negatif çapraz galibiyetler, tam dolu tahtada beraberlik, dolu sütuna hamle hatası, kopyalama izolasyonu test edilir.
-- [ ] **1.3. Hafif Özellik Çıkarıcı (`env/features.py`):**
+- [x] **1.3. Hafif Özellik Çıkarıcı (`env/features.py`):**
   - Bir durum ve aday sütun için hızlıca şu 5 özellik hesaplanır:
     1. `f_win`: Hamle anında 4'lü tamamlayıp kazandırıyor mu? (`0/1`)
     2. `f_block`: Hamle rakibin bir sonraki turda anında kazanmasını engelliyor mu? (`0/1`)
@@ -100,7 +100,7 @@ evolutionary-mcts-connect4/
     4. `f_two`: Hamle oyuncuya yeni açık 2'li oluşum kazandırıyor mu?
     5. `f_center`: Sütunun merkeze yakınlık skoru (sütun 3 en yüksek, 0 ve 6 en düşük).
   - Özellik hesaplama hızı mikro-benchmark ile ölçülür (rollout performansını boğmamalı).
-- [ ] **1.4. Eğitim ve Test Açılış Pozisyonları (`env/openings.py`):**
+- [x] **1.4. Eğitim ve Test Açılış Pozisyonları (`env/openings.py`):**
   - Connect Four deterministik olduğu için hep boş tahtadan başlamak çeşitliliği azaltır.
   - Sabit bir seed ile geçerli, bitmemiş (*non-terminal*) 2–4 hamlelik açılış pozisyonları üretilir ve kesin olarak ikiye ayrılır:
     - **Train Openings** (ör. 20 pozisyon — yalnızca GA eğitimi ve Grid Search için)

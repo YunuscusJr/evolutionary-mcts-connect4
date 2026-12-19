@@ -22,15 +22,18 @@ Detaylı adım adım yol haritası için: [`PROJE_PLANI.md`](PROJE_PLANI.md)
 | Modül | Sözleşme / Sınıf | Sorumluluk |
 | :--- | :--- | :--- |
 | `env/base.py` | `GameState`, `MoveFeatures`, `FeatureExtractor` | Oyun durumu ve 5 temel Connect Four hamle özelliği |
+| `env/connect_four.py` | `ConnectFourState`, `has_won_bitboard` | 64-bit bitboard tabanlı hızlı 6×7 Connect Four motoru (Aşama 1) |
+| `env/features.py` | `ConnectFourFeatureExtractor` | Önceden hesaplanmış 69 pencereyle $O(1)$'e yakın 5'li özellik çıkarıcı (Aşama 1) |
+| `env/openings.py` | `Opening`, `generate_openings` | Ayrık eğitim (train) ve held-out test açılış pozisyonları üreticisi (Aşama 1) |
 | `mcts/base.py` | `SearchBudget`, `SearchStats`, `RolloutPolicy` | Çift bütçe (simülasyon / wall-clock), arama istatistikleri ve tak-çıkar rollout |
 | `agents/base.py` | `Agent` | Tüm ajanların (`Baseline`, `Handcrafted`, `GA`, `AlphaBeta`, `Random`) ortak imzası |
 | `evolution/chromosome.py` | `Chromosome`, `AblationMode`, `GENE_BOUNDS` | Kromozom vektörü `[c, w_win, w_block, w_three, w_two, w_center, tau]` ve ablasyon kuralları |
 | `experiments/match.py` | `MatchResult`, `play_match` | Tekrarlanabilir, seed kontrollü maç yürütücü ve süre/simülasyon kaydı |
 
-### Ekip İş Bölümü ve Git Dalları
+### Ekip İş Bölümü ve Git Dalları (Sıradaki Modeller)
 
-- **Üye 1 (`feat/env-mcts`):** `env/connect_four.py`, `env/features.py`, `env/openings.py`, `mcts/`, `agents/`
-- **Üye 2 (`feat/ga-experiments`):** `evolution/`, `experiments/`, `analysis/`
+- **Üye 1 (`feat/mcts-agents`):** `mcts/` (Klasik MCTS + Rollout Politikaları) ve `agents/` (Baseline, Handcrafted, Random, Alpha-Beta)
+- **Üye 2 (`feat/ga-experiments`):** `evolution/` (GA operatörleri, paralel fitness, checkpoint), `experiments/` ve `analysis/`
 
 ---
 
